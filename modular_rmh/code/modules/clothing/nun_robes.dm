@@ -3,6 +3,7 @@
 	mob_overlay_icon = 'modular_rmh/icons/clothing/onmob/nun_robes.dmi'
 	sleeved = 'modular_rmh/icons/clothing/onmob/nun_robes_sleeves.dmi'
 	slot_flags = ITEM_SLOT_SHIRT|ITEM_SLOT_ARMOR
+	alternate_worn_layer = UNDER_ARMOR_LAYER
 	name = "nun robe"
 	desc = "A sexy nun robe."
 	body_parts_covered = CHEST|GROIN|ARMS|VITALS
@@ -53,6 +54,7 @@
 	mob_overlay_icon = 'modular_rmh/icons/clothing/onmob/nun_robes.dmi'
 	sleeved = 'modular_rmh/icons/clothing/onmob/nun_robes_sleeves.dmi'
 	slot_flags = ITEM_SLOT_SHIRT|ITEM_SLOT_ARMOR
+	alternate_worn_layer = UNDER_ARMOR_LAYER
 	name = "witch light cloth"
 	desc = "A sexy witch cloth"
 	body_parts_covered = GROIN|VITALS
