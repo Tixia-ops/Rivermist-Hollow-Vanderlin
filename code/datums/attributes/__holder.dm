@@ -77,7 +77,7 @@
 			skill_value += governing_attribute_value
 		if(LAZYLEN(skill.default_attributes))
 			for(var/attribute_type in skill.default_attributes)
-				var/default_value = return_raw_calculated_skill(attribute_type)
+				var/default_value = return_raw_effective_skill(attribute_type)
 				default_value += skill.default_attributes[attribute_type]
 				// Rule of 20, maximum for a default is 20
 				default_value = min(default_value, ATTRIBUTE_MASTER)
@@ -104,7 +104,7 @@
 				skill_value += floor(governing_effective * SKILL_GOVERNING_MULTIPLIER_POSITIVE)
 		if(LAZYLEN(skill.default_attributes))
 			for(var/attribute_type in skill.default_attributes)
-				var/default_value = return_calculated_skill(attribute_type)
+				var/default_value = return_effective_skill(attribute_type)
 				default_value += skill.default_attributes[attribute_type]
 				// Rule of 20, maximum for a default is 20
 				default_value = min(default_value, ATTRIBUTE_MASTER)
@@ -605,7 +605,7 @@
 	if(istype(skill) && LAZYLEN(skill.default_attributes))
 		var/best_default = null
 		for(var/attribute_type in skill.default_attributes)
-			var/default_value = return_calculated_skill(attribute_type)
+			var/default_value = return_effective_skill(attribute_type)
 			if(isnull(default_value))
 				continue
 			default_value += skill.default_attributes[attribute_type]
