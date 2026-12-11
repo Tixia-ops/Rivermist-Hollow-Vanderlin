@@ -117,7 +117,7 @@
 	//var/drown_damage = has_world_trait(/datum/world_trait/abyssor_rage) ? (is_ascendant(ABYSSOR) ? 15 : 10) : 5
 	if(!is_laying && W.water_height < WATER_HEIGHT_SHALLOW)
 		return
-	if(is_laying && !(HAS_TRAIT(src, TRAIT_WATER_BREATHING) || HAS_TRAIT(src, TRAIT_NOBREATH)))
+	if(is_laying && face_under_water(W) && !(HAS_TRAIT(src, TRAIT_WATER_BREATHING) || HAS_TRAIT(src, TRAIT_NOBREATH)))
 		//adjustOxyLoss(drown_damage)
 		if(stat == DEAD && client)
 			record_round_statistic(STATS_PEOPLE_DROWNED)
@@ -128,6 +128,12 @@
 	var/datum/reagents/reagents = new()
 	reagents.add_reagent(W.water_reagent, react_volume)
 	reagents.reaction(src, react_type, W.level / 2)
+
+/// Below full depth only an unconscious body nobody holds up has its face under and swallows water.
+/mob/living/carbon/proc/face_under_water(turf/open/water/W)
+	if(W.water_height >= WATER_HEIGHT_FULL)
+		return TRUE
+	return stat >= UNCONSCIOUS && !head_held_above_water()
 
 /mob/living/carbon/human/handle_inwater()
 	. = ..()
@@ -180,8 +186,11 @@
 	// Heavy breathing from exertion or cold body
 	if(bodytemperature < BODYTEMP_COLD_DAMAGE_LIMIT - 3)
 		breath_effect_prob = min(breath_effect_prob + 50, 100)
-		if(prob(15) && !is_mouth_covered())
+		//RMH EDITED START
+		if(COOLDOWN_FINISHED(src, breath_vapour_message_cd) && !is_mouth_covered())
+			COOLDOWN_START(src, breath_vapour_message_cd, BREATH_VAPOUR_MESSAGE_COOLDOWN)
 			to_chat(src, span_warning("Your breath comes out in heavy puffs of vapor."))
+		//RMH EDITED END
 
 	if(prob(breath_effect_prob) && !is_mouth_covered())
 		emit_breath_particle(/particles/fog/breath)
