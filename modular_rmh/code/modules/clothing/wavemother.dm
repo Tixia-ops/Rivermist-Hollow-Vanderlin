@@ -4,6 +4,11 @@
 	icon_state = "wavemother"
 	icon = 'modular_rmh/icons/clothing/wavemother.dmi'
 	mob_overlay_icon = 'modular_rmh/icons/clothing/onmob/wavemother.dmi'
+	sleeved = null
+	sleevetype = null
+	r_sleeve_status = SLEEVE_NORMAL
+	l_sleeve_status = SLEEVE_NORMAL
+	nodismemsleeves = TRUE
 	flags_inv = null
 	misc_flags = CRAFTING_TEST_EXCLUDE
 
