@@ -40,7 +40,7 @@
 	hand_path = /obj/item/melee/touch_attack/orison
 	draw_message = "I calm my mind and prepare to draw upon an orison."
 	drop_message = "I return my mind to the now."
-	charges = 6
+	charges = 6	
 
 /datum/action/cooldown/spell/undirected/touch/orison/can_cast_spell(feedback)
 	. = ..()
