@@ -83,7 +83,7 @@
 	
 
 /datum/action/cooldown/spell/undirected/touch/orison/proc/orison_fill_water(atom/victim, mob/living/carbon/human/user)
-		if(!victim.reagents || !victim.is_refillable())
+	if(!victim.reagents || !victim.is_refillable())
 		to_chat(user, span_warning("[victim] cannot hold water."))
 		return FALSE
 
