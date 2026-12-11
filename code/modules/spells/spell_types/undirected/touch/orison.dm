@@ -26,6 +26,7 @@
 
 /datum/action/cooldown/spell/undirected/touch/orison
 	name = "Orison"
+	// Temporary: Orison uses stamina instead of devotion; restore the devotion costs when this workaround is retired.
 	desc = "The basic precept of holy magic orients around the power of prayer and soliciting a Divine Patron for a tiny sliver of Their might."
 	button_icon_state = "thaumaturgy"
 	can_cast_on_self = TRUE
@@ -142,7 +143,9 @@
 		var/did_flicker = FALSE
 		for(var/obj/machinery/light/other_lights in view(3 + holy_skill, get_turf(victim)))
 			other_lights.flicker(holy_skill * 5)
-			user.cleric?.update_devotion(-1)
+			user.adjust_stamina(1)
+			// TODO: Restore devotion cost when devotion charging is re-enabled.
+			// user.cleric?.update_devotion(-1)
 			did_flicker = TRUE
 
 		if(did_flicker)
