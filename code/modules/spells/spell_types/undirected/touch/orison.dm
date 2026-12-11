@@ -83,7 +83,7 @@
 	
 
 /datum/action/cooldown/spell/undirected/touch/orison/proc/orison_fill_water(atom/victim, mob/living/carbon/human/user)
-	if(!victim.reagents)
+		if(!victim.reagents || !victim.is_refillable())
 		to_chat(user, span_warning("[victim] cannot hold water."))
 		return FALSE
 
@@ -331,14 +331,8 @@
 	LAZYSET(mobs_affected, source, mob_light)
 	RegisterSignal(source, COMSIG_PARENT_QDELETING, PROC_REF(on_living_holder_deletion))
 
-/datum/status_effect/light_buff/proc/update_light_loc(mob/living/source)
-	SIGNAL_HANDLER
-	var/obj/item/flashlight/flare/light/mob_light = LAZYACCESS(mobs_affected, source)
-	if(mob_light)
-		mob_light.forceMove(get_turf(source))
-
 /datum/status_effect/light_buff/proc/remove_light(mob/living/source)
-	UnregisterSignal(source, list(COMSIG_PARENT_QDELETING, COMSIG_MOVABLE_MOVED))
+	UnregisterSignal(source, COMSIG_PARENT_QDELETING)
 	var/obj/item/flashlight/flare/light/mob_light = LAZYACCESS(mobs_affected, source)
 	LAZYREMOVE(mobs_affected, source)
 	if(mob_light)
