@@ -32,8 +32,7 @@
 	var/can_brace_fall = (!incapacitated(IGNORE_RESTRAINTS) && body_position == STANDING_UP)
 	var/climb_skill = max(0, GET_MOB_SKILL_VALUE_OLD(src, /datum/attribute/skill/misc/climbing))
 	var/skill_ratio = can_brace_fall ? clamp(climb_skill / 5, 0, 1) : 0
-		skill_ratio *= skill_ratio
-
+	skill_ratio *= skill_ratio
 	var/damage_mult = 1
 	if(levels == 1)
 		damage_mult = 1 - skill_ratio
@@ -49,7 +48,7 @@
 	AdjustStun(levels * 20 * damage_mult)
 	AdjustKnockdown(levels * 20 * damage_mult)
 	return .
-	
+
 /mob/living/carbon/swap_hand(held_index)
 	if(!held_index)
 		held_index = (active_hand_index % held_items.len)+1
