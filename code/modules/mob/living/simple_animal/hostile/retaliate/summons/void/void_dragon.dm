@@ -44,9 +44,8 @@
 	var/void_corruption = FALSE
 	dendor_taming_chance = DENDOR_TAME_PROB_NONE
 	food_max = 0
-
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/meat/steak/dragon = 12)
 	ai_controller = /datum/ai_controller/voiddragon
-
 /mob/living/simple_animal/hostile/retaliate/voiddragon/Initialize()
 	. = ..()
 	AddComponent(/datum/component/ai_aggro_system)
@@ -798,3 +797,7 @@
 	icon_state = "void_arc"
 	duration = 5
 	randomdir = 0
+
+/obj/item/reagent_containers/food/snacks/meat/steak/dragon
+	name = "dragon meat"
+	desc = "A dense cut of raw dragon meat, needing heat before it's fit to eat."
