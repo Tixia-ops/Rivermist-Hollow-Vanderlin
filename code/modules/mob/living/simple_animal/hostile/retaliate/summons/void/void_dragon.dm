@@ -145,7 +145,8 @@
 		var/turf/picked = pick(turflist)
 
 		var/spawnTypes = pick_n_take(spawnLists)
-		new spawnTypes(picked)
+		var/mob/living/simple_animal/obelisk = new spawnTypes(picked)
+		obelisk.faction = faction.Copy()
 		reinforcement_count--
 		continue
 
@@ -587,6 +588,8 @@
 	icon = 'icons/mob/96x96/ratwood_dragon.dmi'
 	icon_state = "dragon"
 	icon_living = "dragon"
+	faction = list("aberrant")
+	SET_BASE_PIXEL(-32, 0)
 	maxHealth = 75
 	health = 75
 	harm_intent_damage = 0
@@ -597,7 +600,7 @@
 	attack_verb_simple = "slash"
 	attack_sound = 'sound/magic/demon_attack1.ogg'
 	speak_emote = list("roars")
-	alpha = 160
+	alpha = 150
 	ai_controller = /datum/ai_controller/big_rat/dragon_clone
 	var/lifetime = 30 SECONDS
 	var/mob/living/simple_animal/hostile/retaliate/voiddragon/parent_dragon
@@ -605,6 +608,19 @@
 /mob/living/simple_animal/hostile/dragon_clone/Initialize(mapload, parent)
 	. = ..()
 	parent_dragon = parent
+	if(parent_dragon)
+		name = parent_dragon.name
+		desc = parent_dragon.desc
+		icon = parent_dragon.icon
+		icon_state = parent_dragon.icon_state
+		icon_living = parent_dragon.icon_living
+		color = parent_dragon.color
+		pixel_x = parent_dragon.pixel_x
+		pixel_y = parent_dragon.pixel_y
+		base_pixel_x = parent_dragon.base_pixel_x
+		base_pixel_y = parent_dragon.base_pixel_y
+		faction = parent_dragon.faction.Copy()
+			set_light(parent_dragon.light_outer_range, parent_dragon.light_power, parent_dragon.light_color)
 	addtimer(CALLBACK(src, PROC_REF(clone_expire)), lifetime)
 
 /mob/living/simple_animal/hostile/dragon_clone/proc/clone_expire()
