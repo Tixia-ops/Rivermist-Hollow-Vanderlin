@@ -89,7 +89,7 @@
 		return null
 	var/rest = max(orifice.get_rest_girth(), 1)
 	for(var/obj/item/stored_item as anything in shuffle(layers[slip_layer]))
-		if(QDELETED(stored_item) || istype(stored_item, /obj/item/penis_fake) || !stored_item.can_remove_from_body_storage(BODYSTORAGE_REMOVE_RANDOM))
+		if(QDELETED(stored_item) || !stored_item.can_remove_from_body_storage(BODYSTORAGE_REMOVE_RANDOM))
 			continue
 		var/girth = stored_item.get_insert_girth()
 		if(istype(stored_item, /obj/item/dildo/plug) && girth >= current * GAPE_PLUG_HOLD_SHARE)
