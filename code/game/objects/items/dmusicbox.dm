@@ -5,7 +5,7 @@
 	volume = 100
 	extra_range = 5
 	ignore_walls = TRUE
-	channel = CHANNEL_JUKEBOX
+
 /obj/item/dmusicbox
 	item_weight = 5 KILOGRAMS
 	name = "dwarven music box"

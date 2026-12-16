@@ -153,11 +153,10 @@
 		hearing_clients[listener_client] = new_volume
 		if(give_mood || !old_volume)
 			on_hear_sound(listener_client.mob)
-	for(var/client/out_client as anything in hearing_clients)
-		if(!volumes[out_client])
-			SEND_SOUND(out_client, sound(null, repeat = FALSE, wait = FALSE, channel = channel))
-			hearing_clients -= out_client
-
+	for(var/client/listener_client as anything in hearing_clients)
+		if(!volumes[listener_client] && hearing_clients[listener_client])
+			set_client_volume(listener_client, 0)
+			hearing_clients[listener_client] = 0
 
 /datum/looping_sound/musloop/proc/set_client_volume(client/listener_client, new_volume)
 	var/sound/update = sound(null, repeat = FALSE, wait = FALSE, channel = channel, volume = new_volume)

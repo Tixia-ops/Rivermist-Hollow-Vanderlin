@@ -244,8 +244,12 @@
 		var/atom/drop_loc = drop_location()
 		var/obj/item/single = new stacktype(drop_loc)
 		if(ismob(loc))
-			var/mob/M = loc
-			M.transferItemToLoc(single, loc, TRUE)
+			var/mob/holder = loc
+			var/hand_index = holder.get_held_index_of_item(src)
+			qdel(src)
+			if(!hand_index || !holder.put_in_hand(single, hand_index))
+				holder.put_in_hands(single)
+			return
 		else if(item_flags & IN_STORAGE)
 			var/obj/item/location = loc
 			var/datum/component/storage/storage = location.GetComponent(/datum/component/storage)

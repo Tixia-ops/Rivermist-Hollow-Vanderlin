@@ -146,7 +146,8 @@
 
 		var/spawnTypes = pick_n_take(spawnLists)
 		var/mob/living/simple_animal/obelisk = new spawnTypes(picked)
-		obelisk.faction = faction.Copy()
+		obelisk.set_faction(get_faction())
+		obelisk.add_ally(allies)
 		reinforcement_count--
 		continue
 
@@ -619,7 +620,8 @@
 		pixel_y = parent_dragon.pixel_y
 		base_pixel_x = parent_dragon.base_pixel_x
 		base_pixel_y = parent_dragon.base_pixel_y
-		faction = list("aberrant")
+		set_faction(parent_dragon.get_faction())
+		add_ally(parent_dragon.allies)
 		set_light(parent_dragon.light_outer_range, parent_dragon.light_power, parent_dragon.light_color)
 	addtimer(CALLBACK(src, PROC_REF(clone_expire)), lifetime)
 
