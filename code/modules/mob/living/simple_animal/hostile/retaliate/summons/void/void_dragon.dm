@@ -620,7 +620,7 @@
 		base_pixel_x = parent_dragon.base_pixel_x
 		base_pixel_y = parent_dragon.base_pixel_y
 		faction = parent_dragon.faction.Copy()
-			set_light(parent_dragon.light_outer_range, parent_dragon.light_power, parent_dragon.light_color)
+		set_light(parent_dragon.light_outer_range, parent_dragon.light_power, parent_dragon.light_color)
 	addtimer(CALLBACK(src, PROC_REF(clone_expire)), lifetime)
 
 /mob/living/simple_animal/hostile/dragon_clone/proc/clone_expire()
