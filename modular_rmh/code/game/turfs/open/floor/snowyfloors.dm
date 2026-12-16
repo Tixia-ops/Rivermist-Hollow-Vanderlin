@@ -16,12 +16,8 @@
 	playsound(src, 'sound/items/dig_shovel.ogg', 100, TRUE)
 	user.visible_message(span_notice("[user] clears away the snow."), span_notice("You clear away the snow."))
 	ChangeTurf(rmh_snow_cleared_turf, flags = CHANGETURF_INHERIT_AIR)
-	for(var/obj/structure/wild_plant/plant in src)
-		plant.update_icon()
-	for(var/obj/structure/flora/grass/herb/herb in src)
-		herb.update_icon()
 	return ITEM_INTERACT_SUCCESS
-	
+
 /turf/open/floor/attack_hand_secondary(mob/user, list/modifiers)
 	. = ..()
 	if(. == SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN || !rmh_snowy)
