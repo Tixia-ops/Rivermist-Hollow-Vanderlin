@@ -13,13 +13,46 @@
 
 	var/timerid
 	var/harvested = FALSE
+	var/snow_buried = FALSE
+	var/orig_icon
+	var/orig_icon_state
+	var/orig_name
+	var/orig_desc
+	var/orig_color
 
 /obj/structure/flora/grass/herb/Initialize()
 	. = ..()
 	desc = "A herb. This one looks like [name]."
+	orig_icon = icon
+	orig_icon_state = icon_state
+	orig_name = name
+	orig_desc = desc
+	orig_color = color
 	alchemy_effect = new(get_turf(src), src)
 	GLOB.herb_locations |= src
 	loot_replenish()
+	var/turf/open/floor/spawn_turf = loc
+	if(istype(spawn_turf) && (spawn_turf.rmh_snowy || istype(spawn_turf, /turf/open/floor/snow)))
+		snow_buried = TRUE
+	update_icon()
+
+/obj/structure/flora/grass/herb/update_icon()
+	. = ..()
+	var/turf/open/floor/floor_turf = loc
+	if(snow_buried && istype(floor_turf) && (floor_turf.rmh_snowy || istype(floor_turf, /turf/open/floor/snow)))
+		icon = 'modular_rmh/icons/turf/snow_bulge.dmi'
+		icon_state = "snow_bulge"
+		name = "snow mound"
+		desc = "A small mound of snow with something growing underneath."
+		color = null
+	else
+		snow_buried = FALSE
+		if(orig_icon)
+			icon = orig_icon
+			icon_state = orig_icon_state
+			name = orig_name
+			desc = orig_desc
+			color = orig_color
 
 /obj/structure/flora/grass/herb/Destroy()
 	GLOB.harvested_herbs -= src
@@ -28,6 +61,11 @@
 
 
 /obj/structure/flora/grass/herb/attack_hand(mob/user)
+	if(snow_buried)
+		user.visible_message(span_notice("[user] brushes away the snow from [src]."), span_notice("You dig out the snow mound."))
+		snow_buried = FALSE
+		update_icon()
+		return
 	if(harvested)
 		to_chat(user, span_warning("Picked clean; but looks healthy. I should try again later."))
 	if(isliving(user))
@@ -49,6 +87,7 @@
 					GLOB.harvested_herbs |= src
 					return
 			user.visible_message(span_notice("[user] searches through [src]."))
+
 
 /obj/structure/flora/grass/herb/proc/loot_replenish()
 	if(herbtype)
@@ -75,8 +114,9 @@
 	/obj/structure/wild_plant/nospread/poppy,/obj/structure/flora/grass/herb/euphorbia,
 	/obj/structure/flora/grass/herb/lavender))
 
-	var/obj/structure/boi = new type
-	boi.forceMove(get_turf(src))
+	var/turf/target_turf = get_turf(src)
+	var/obj/structure/boi = new type(target_turf)
+
 	boi.pixel_x += rand(-3,3)
 	. = ..()
 
