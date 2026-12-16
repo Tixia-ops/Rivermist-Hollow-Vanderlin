@@ -29,7 +29,7 @@
 	pixel_y = base_pixel_y + rand(-12, 12)
 
 	icon_state = "[plant_type.icon_state]2"
-		update_icon()
+	update_icon()
 
 /obj/structure/wild_plant/Destroy()
 	if(istype(plant_type))
